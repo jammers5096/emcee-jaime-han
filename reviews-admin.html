@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Manage reviews — Jaime Han</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="/images/favicon-emcee.png">
+</head>
+<body>
+<main class="wrap admin">
+  <div class="admin-head">
+    <h1>Your reviews</h1>
+    <button class="btn btn-outline" type="button" id="signOut" hidden>Sign out</button>
+  </div>
+
+  <form class="enquiry" id="login">
+    <div class="field">
+      <label for="key">Password</label>
+      <input type="password" id="key" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary" type="submit">Sign in</button>
+    <p class="form-note" style="margin-top:14px">You'll stay signed in on this device.</p>
+  </form>
+
+  <p class="review-status" id="status" role="status"></p>
+  <div class="bubble-grid" id="reviews" hidden></div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let key = localStorage.getItem('reviewsKey') || '';
+
+  async function api(options = {}) {
+    const res = await fetch('/api/moderate', {
+      ...options,
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) signOut();
+    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+    return data;
+  }
+
+  function signOut() {
+    key = '';
+    localStorage.removeItem('reviewsKey');
+    $('reviews').replaceChildren();
+    $('reviews').hidden = $('signOut').hidden = true;
+    $('login').hidden = false;
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function showIfEmpty() {
+    if (!$('reviews').children.length) $('reviews').append(el('p', 'form-note', 'No reviews from visitors yet.'));
+  }
+
+  function card(review) {
+    const box = el('div', 'bubble');
+    const stars = el('div', 'review-stars', '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating));
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', review.rating + ' out of 5 stars');
+    const who = [review.name, review.event].filter(Boolean).join(', ');
+    const date = new Date(review.createdAt).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+    const tag = el('div', 'bubble-tag');
+    tag.append(el('span', '', who + ' · ' + date));
+    const button = el('button', 'btn btn-primary', 'Delete');
+    button.onclick = async () => {
+      if (!confirm('Delete this review from ' + review.name + '? This cannot be undone.')) return;
+      button.disabled = true;
+      $('status').textContent = '';
+      try {
+        await api({ method: 'DELETE', body: JSON.stringify({ id: review.id }) });
+        box.remove();
+        showIfEmpty();
+        $('status').textContent = 'Review deleted.';
+      } catch (err) {
+        $('status').textContent = err.message;
+        button.disabled = false;
+      }
+    };
+    const row = el('div', 'admin-actions');
+    row.append(button);
+    box.append(stars, el('p', 'review-text', review.text), tag, row);
+    return box;
+  }
+
+  async function load() {
+    const { reviews } = await api();
+    $('reviews').replaceChildren(...reviews.map(card));
+    showIfEmpty();
+    $('status').textContent = '';
+    $('login').hidden = true;
+    $('reviews').hidden = $('signOut').hidden = false;
+  }
+
+  $('login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    key = $('key').value;
+    try {
+      await load();
+      localStorage.setItem('reviewsKey', key);
+      $('key').value = '';
+    } catch (err) {
+      $('status').textContent = err.message;
+    }
+  });
+  $('signOut').addEventListener('click', signOut);
+
+  if (key) load().catch((err) => ($('status').textContent = err.message));
+</script>
+</body>
+</html>

@@ -377,3 +377,64 @@
   .reveal.in{opacity:1; transform:translateY(0);}
 
   ::selection{background:var(--coral); color:#1a0f0a;}
+
+
+  /* ---------- LEAVE A REVIEW ---------- */
+  [hidden]{display:none !important;}
+  .review-invite{
+    margin-top:36px; display:flex; flex-wrap:wrap; align-items:center;
+    gap:18px 28px;
+    padding-top:30px; border-top:1px solid var(--panel-line);
+  }
+  .review-invite p{margin:0; font-size:17px; line-height:1.5; color:var(--cream-dim);}
+  .review-stars{color:var(--gold); font-size:17px; letter-spacing:3px; margin-bottom:10px;}
+  .bubble p{overflow-wrap:anywhere;}
+  .bubble p.review-text{white-space:pre-line;}
+
+  .review-dialog{
+    width:min(560px, calc(100vw - 32px)); max-height:calc(100dvh - 32px);
+    padding:0; border:none; border-radius:22px; background:none; color:var(--cream);
+  }
+  .review-dialog::backdrop{background:rgba(10,8,6,0.78);}
+  .review-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px;}
+  .review-head h2{font-size:26px; line-height:1.2;}
+  .review-close{
+    width:44px; height:44px; flex-shrink:0; border-radius:12px; cursor:pointer;
+    background:none; border:1px solid var(--panel-line); color:var(--cream); font-size:22px; line-height:1;
+  }
+  .review-close:hover{border-color:var(--gold); color:var(--gold);}
+  .rating{border:none; padding:0; margin:0 0 16px; min-width:0;}
+  .rating legend{font-size:13px; font-weight:600; color:var(--cream-dim); padding:0; margin-bottom:4px;}
+  /* Stars are in reverse order so that picking one also lights those before it */
+  .rating-stars{display:inline-flex; flex-direction:row-reverse; margin-left:-6px;}
+  .rating-stars input{position:absolute; opacity:0; width:1px; height:1px;}
+  .rating-stars label{
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    font-size:32px; line-height:1; color:#7d6b59; cursor:pointer; border-radius:10px;
+    transition:color .15s;
+  }
+  .rating-stars input:checked ~ label,
+  .rating-stars label:hover, .rating-stars label:hover ~ label{color:var(--gold);}
+  .rating-stars input:focus-visible + label{outline:2px solid var(--gold); outline-offset:-2px;}
+  .review-dialog .field{min-width:0;}
+  .review-dialog .field input, .review-dialog .field textarea{width:100%; min-width:0;}
+  @media(max-width:400px){
+    .review-dialog form.enquiry{padding:22px;}
+    .rating-stars label{width:40px;}
+  }
+  .review-trap{position:absolute; left:-9999px;}
+  .review-status{font-size:14.5px; line-height:1.5; color:var(--coral); margin:0 0 16px;}
+  .review-status:empty{display:none;}
+  .review-posted{flex-basis:100%; color:var(--gold) !important; font-weight:600;}
+  .review-posted:empty{display:none;}
+  .bubble.just-added{border-color:var(--gold); outline:none;}
+  .btn:disabled{opacity:0.6; cursor:default; transform:none;}
+
+  /* ---------- REVIEWS ADMIN PAGE ---------- */
+  .admin{padding-top:64px; padding-bottom:80px;}
+  .admin-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px;}
+  .admin h1{font-size:36px;}
+  .admin form.enquiry{max-width:420px;}
+  .admin .form-note{text-align:left; margin:0;}
+  .admin-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
