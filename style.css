@@ -85,6 +85,17 @@
   .burger{display:inline-flex;}
   @media(min-width:880px){.burger{display:none;}}
   .burger{background:none;border:1px solid var(--panel-line);border-radius:10px;color:var(--cream);width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;}
+  .burger .cross, .burger[aria-expanded="true"] .bars{display:none;}
+  .burger[aria-expanded="true"] .cross{display:inline;}
+  @media(max-width:879px){
+    .nav-links.open{
+      display:flex; flex-direction:column; align-items:stretch; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--bg); border-bottom:1px solid var(--panel-line); padding:8px 24px 16px;
+    }
+    .nav-links.open a{display:block; padding:14px 4px; font-size:17px; color:var(--cream);}
+    .nav-links.open li + li{border-top:1px solid var(--panel-line);}
+  }
 
   /* ---------- HERO ---------- */
   .hero{

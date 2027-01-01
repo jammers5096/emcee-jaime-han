@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaime Han — Emcee &amp; Event Host, Singapore</title>
+<meta name="description" content="Singapore emcee for weddings, company events, conferences and roadshows. Worked with YouTube, Singapore Navy, Watsons and more. Check Jaime's availability.">
+<link rel="canonical" href="https://emcee-jaime-han.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jaime Han">
+<meta property="og:title" content="Jaime Han — Emcee &amp; Event Host, Singapore">
+<meta property="og:description" content="Singapore emcee for weddings, company events, conferences and roadshows. Worked with YouTube, Singapore Navy, Watsons and more. Check Jaime's availability.">
+<meta property="og:url" content="https://emcee-jaime-han.vercel.app/">
+<meta property="og:image" content="https://emcee-jaime-han.vercel.app/images/web/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jaime Han hosting an event with a microphone">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +27,7 @@
 <header>
   <nav class="wrap">
     <a href="#top" class="logo">JAIME <span>HAN</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#clients">Clients</a></li>
       <li><a href="#highlights">Highlights</a></li>
@@ -23,6 +35,9 @@
       <li><a href="#book">Book</a></li>
     </ul>
     <a class="btn btn-primary nav-cta" href="https://wa.me/6591120943?text=Hi%20Jaime!%20I'd%20love%20to%20check%20your%20availability%20for%20an%20event." target="_blank" rel="noopener">Book on WhatsApp</a>
+    <button class="burger" id="menuButton" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 5h14M3 10h14M3 15h14"/><path class="cross" d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -45,7 +60,7 @@
         </div>
       </div>
       <div class="hero-photo-wrap">
-        <img class="hero-photo" src="images/hero2.jpg" alt="Jaime Han, emcee and event host">
+        <img class="hero-photo" src="images/web/hero2.jpg" alt="Jaime Han, emcee and event host" fetchpriority="high">
         <div class="hero-badge">"Cheerful, bubbly, and brought the event to life" — Comic Con SG</div>
       </div>
     </div>
@@ -58,7 +73,7 @@
 
   <section class="pad" id="about">
     <div class="wrap about-grid">
-      <img class="about-photo reveal" src="images/asia_cat.jpg" alt="Jaime hosting Asia Cat Expo">
+      <img class="about-photo reveal" src="images/web/asia-cat.jpg" alt="Jaime hosting Asia Cat Expo" loading="lazy" decoding="async">
 
       <div class="about-text reveal">
         <span class="eyebrow">a little about me</span>
@@ -83,7 +98,7 @@
       <div class="event-types-grid">
 
         <div class="event-type-card reveal">
-          <img src="images/wedding1.jpg" alt="Jaime hosting a wedding">
+          <img src="images/web/wedding1.jpg" alt="Jaime hosting a wedding" loading="lazy" decoding="async">
           <div class="event-type-overlay">
             <h3>Weddings</h3>
             <p>From solemnisation to the reception dance floor — I keep the programme warm, on time, and personal to you two.</p>
@@ -91,7 +106,7 @@
         </div>
 
         <div class="event-type-card reveal">
-          <img src="images/Ykk_Company_Family_Day1.jpg" alt="Jaime hosting a company family day">
+          <img src="images/web/ykk-company-family-day1.jpg" alt="Jaime hosting a company family day" loading="lazy" decoding="async">
           <div class="event-type-overlay">
             <h3>Company Events</h3>
             <p>Family days, D&amp;Ds, and team celebrations — games, energy, and enough charisma to get even the shy colleagues involved.</p>
@@ -99,7 +114,7 @@
         </div>
 
         <div class="event-type-card reveal">
-          <img src="images/SkillsFuture X Ravenry formal event 1.jpg" alt="Jaime hosting a formal conference">
+          <img src="images/web/skillsfuture-x-ravenry-formal-event-1.jpg" alt="Jaime hosting a formal conference" loading="lazy" decoding="async">
           <div class="event-type-overlay">
             <h3>Formal Events</h3>
             <p>Conferences, panels, and corporate programmes — polished delivery, sharp timekeeping, and a stage presence that fits the room.</p>
@@ -107,7 +122,7 @@
         </div>
 
         <div class="event-type-card reveal">
-          <img src="images/Marsiling_PA_RetroNight1.jpg" alt="Jaime hosting a roadshow">
+          <img src="images/web/marsiling-pa-retronight1.jpg" alt="Jaime hosting a roadshow" loading="lazy" decoding="async">
           <div class="event-type-overlay">
             <h3>Conventions, Roadshows &amp; More</h3>
             <p>High-traffic booths, brand activations, and community events — built to stop foot traffic and keep a crowd engaged.</p>
@@ -127,7 +142,7 @@
       <div class="grid-highlights">
 
         <div class="h-card reveal">
-          <img src="images/watsons_roadshow2.jpg" alt="Jaime hosting the Watsons Get Active roadshow">
+          <img src="images/web/watsons-roadshow2.jpg" alt="Jaime hosting the Watsons Get Active roadshow" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">Roadshow</span>
             <h3>Watsons Get Active 2026</h3>
@@ -137,7 +152,7 @@
 
 
         <div class="h-card reveal">
-          <img src="images/heroimage.jpg" alt="Asia Cat Expo">
+          <img src="images/web/heroimage.jpg" alt="Asia Cat Expo" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">23,000 pax</span>
             <h3>Asia Cat Expo 2024–26</h3>
@@ -146,7 +161,7 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/comic_con.jpg" alt="SG Comic Con">
+          <img src="images/comic_con.jpg" alt="SG Comic Con" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">20,000 pax</span>
             <h3>SG Comic Con 2025</h3>
@@ -155,7 +170,7 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/pet_social.jpg" alt="Pet Social Ground">
+          <img src="images/pet_social.jpg" alt="Pet Social Ground" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">10,000 pax</span>
             <h3>Pet Social Ground 2025</h3>
@@ -164,7 +179,7 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/techweek.jpg" alt="Tech Week Singapore">
+          <img src="images/techweek.jpg" alt="Tech Week Singapore" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">29,000 pax</span>
             <h3>Tech Week Singapore</h3>
@@ -173,7 +188,7 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/mcdonalds.jpg" alt="McDonald's Roadshow">
+          <img src="images/mcdonalds.jpg" alt="McDonald's Roadshow" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">5,000 pax</span>
             <h3>McDonald's Roadshow</h3>
@@ -182,7 +197,7 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/pap_eunos.jpg" alt="People's Association CNY Event">
+          <img src="images/pap_eunos.jpg" alt="People's Association CNY Event" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">3,050 pax</span>
             <h3>PA Eunos CNY Event</h3>
@@ -191,54 +206,54 @@
         </div>
 
         <div class="h-card reveal">
-          <img src="images/AItalk2.jpg" alt="AI Ntu Talk">
+          <img src="images/AItalk2.jpg" alt="Jaime hosting the PACE Forward x SGInnovate tech talk" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">500 tech professionals</span>
             <h3>PACE Forward x SGInnovate - AI at Work: Redesigning roles and career</h3>
-            <p>Tech Talk hosted by NTU Alumni office in collaboration with SGInnovate tackling the issues of AI in the job market</p>
+            <p>Tech talk hosted by the NTU Alumni office in collaboration with SGInnovate, tackling the issues of AI in the job market.</p>
           </div>
         </div>
 
         <div class="h-card reveal">
-          <img src="images/hpb.jpg" alt="HPB">
+          <img src="images/hpb.jpg" alt="Jaime in a Health Promotion Board social media video" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">425k views</span>
             <h3>Health Promotion Board Social Media Video</h3>
-            <p>The main emcee in a social media series from Health Promotion Board interviewing professionals on health tips.</p>
+            <p>The main emcee in a social media series from the Health Promotion Board interviewing professionals on health tips.</p>
           </div>
         </div>
 
         <div class="h-card reveal">
-          <img src="images/surrey_hills.png" alt="surrey_hills">
+          <img src="images/web/surrey-hills.jpg" alt="Jaime hosting the Surrey Hills New Year giveaway" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">Giveaway 100 winners</span>
             <h3>Surrey Hills New Year Giveaway</h3>
-            <p>Hosted a livestream promoting giveaways for surrey hills Lunar New Year Menu.</p>
+            <p>Hosted a livestream promoting giveaways for the Surrey Hills Lunar New Year menu.</p>
           </div>
         </div>
 
         <div class="h-card reveal">
-          <img src="images/clubpet_social.png" alt="clubpet socials">
+          <img src="images/web/clubpet-social.jpg" alt="Jaime hosting ClubPets social media interviews" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">100k views</span>
-            <h3>ClubPet's Social Media Interviews</h3>
-            <p>Created social media content for ClubPet's promoting their event and products</p>
+            <h3>ClubPets Social Media Interviews</h3>
+            <p>Created social media content for ClubPets promoting their event and products.</p>
           </div>
         </div>
 
         <div class="h-card reveal">
-          <img src="images/digiup.jpg" alt="Digi-up Lunar New Year Celebration">
+          <img src="images/digiup.jpg" alt="Digi-up Lunar New Year Celebration" loading="lazy" decoding="async">
           <div class="h-card-body">
             <span class="h-pax">Community</span>
             <h3>Digi-Up LNY Celebration</h3>
-            <p>Hosted a large-scale community lunar new year celebration, keeping energy high across generations.</p>
+            <p>Hosted a large-scale community Lunar New Year celebration, keeping energy high across generations.</p>
           </div>
         </div>
 
         <div class="h-card reveal">
-          <img src="images/leemart.jpg" alt="Lee Mart Livestream">
+          <img src="images/leemart.jpg" alt="Lee Mart Livestream" loading="lazy" decoding="async">
           <div class="h-card-body">
-            <span class="h-pax">500 over weekly viewers</span>
+            <span class="h-pax">500+ weekly viewers</span>
             <h3>Lee Mart Livestreams</h3>
             <p>Weekly livestream host running giveaways and product features for Korean brand Lee Mart, plus CNA podcast work.</p>
           </div>
@@ -456,6 +471,20 @@
 <a class="float-cta" href="https://wa.me/6591120943?text=Hi%20Jaime!%20I'd%20love%20to%20check%20your%20availability%20for%20an%20event." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
 
 <script>
+  // Phone menu
+  const menuButton = document.getElementById('menuButton');
+  const navLinks = document.getElementById('navLinks');
+  function setMenu(open){
+    navLinks.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', open);
+  }
+  menuButton.addEventListener('click', ()=> setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', e=>{ if(e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e=>{ if(!e.target.closest('header')) setMenu(false); });
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && navLinks.classList.contains('open')){ setMenu(false); menuButton.focus(); }
+  });
+
   // Build the ticker content
   const clients = ["YouTube","Singapore Navy","Watsons","SkillsFuture (SWDA)","NTUC","Isetan","KLCC","Deloitte Pesta Sukan","McDonald's","CNA","People's Association","Asia Cat Expo","Tech Week Singapore","SG Comic Con","NTU","Schesir & Silversky","Lee Mart","Sarawak Tourism (STATOS)"];
   const track = document.getElementById('tickerTrack');
