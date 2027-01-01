@@ -146,7 +146,7 @@
     border-top:1px solid rgba(0,0,0,0.15); border-bottom:1px solid rgba(0,0,0,0.15);
   }
   .ticker-track{
-    display:inline-flex; gap:0; animation:scroll-left 32s linear infinite;
+    display:inline-flex; gap:0; animation:scroll-left 52s linear infinite;
   }
   .ticker-strip:hover .ticker-track{animation-play-state:paused;}
   .ticker-track span{
@@ -220,56 +220,27 @@
   }
 
 
-  /* ---------- CLIENTS GRID ---------- */
-  .clients-grid{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+  /* ---------- CLIENT LOGOS ---------- */
+  .client-group + .client-group{margin-top:34px;}
+  .client-group h3{font-size:19px; color:var(--gold); margin-bottom:14px;}
+  .client-tiles{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
   }
-  @media(min-width:640px){.clients-grid{grid-template-columns:repeat(3,1fr);}}
-  @media(min-width:940px){.clients-grid{grid-template-columns:repeat(4,1fr);}}
-  .client-card{
-    background:none;
-    border-radius:18px; padding:22px;
-    display:flex; align-items:center; justify-content:center;
-    min-height:96px;
-    /* border:none; box-shadow:0 10px 24px -12px rgba(0,0,0,0.55); */
-    transition:transform .22s ease, box-shadow .22s ease;
+  @media(min-width:640px){.client-tiles{grid-template-columns:repeat(5,1fr);}}
+  @media(min-width:940px){.client-tiles{grid-template-columns:repeat(7,1fr); gap:14px;}}
+  .client-tiles li{
+    aspect-ratio:1; min-width:0; overflow:hidden;
+    background:#fff; border-radius:14px; padding:12%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
   }
-  .client-card:hover{
-    transform:translateY(-5px);
-    /* box-shadow:0 16px 30px -12px rgba(0,0,0,0.6); */
-  }
-  .client-card img{
-    max-width:100%; max-height:120px; width:auto; height:auto;
-    object-fit:contain;
-    border-radius: 12px; 
-  }
- 
-
-  /* sticker-wall palette + slight alternating tilt for a pinned-up feel
-  .client-card:nth-child(12n+1){ background:#C0392B; transform:rotate(-2deg); }
-  .client-card:nth-child(12n+1) span{ color:#FCEDD3; }
-  .client-card:nth-child(12n+2){ background:#191919; transform:rotate(1.5deg); }
-  .client-card:nth-child(12n+2) span{ color:#FF6E56; }
-  .client-card:nth-child(12n+3){ background:#33502F; transform:rotate(-1deg); }
-  .client-card:nth-child(12n+3) span{ color:#F6EEE1; }
-  .client-card:nth-child(12n+4){ background:#F3E7D3; transform:rotate(2deg); }
-  .client-card:nth-child(12n+4) span{ color:#241D18; }
-  .client-card:nth-child(12n+5){ background:#E7AF4E; transform:rotate(-1.5deg); }
-  .client-card:nth-child(12n+5) span{ color:#241D18; }
-  .client-card:nth-child(12n+6){ background:#F6EEE1; transform:rotate(1deg); }
-  .client-card:nth-child(12n+6) span{ color:#7a2f22; }
-  .client-card:nth-child(12n+7){ background:#5C1A1A; transform:rotate(-2.5deg); }
-  .client-card:nth-child(12n+7) span{ color:#F6EEE1; }
-  .client-card:nth-child(12n+8){ background:#D1631F; transform:rotate(1.5deg); }
-  .client-card:nth-child(12n+8) span{ color:#1a1108; }
-  .client-card:nth-child(12n+9){ background:#22303A; transform:rotate(-1deg); }
-  .client-card:nth-child(12n+9) span{ color:#F6EEE1; }
-  .client-card:nth-child(12n+10){ background:#6b7a3a; transform:rotate(2deg); }
-  .client-card:nth-child(12n+10) span{ color:#F6EEE1; }
-  .client-card:nth-child(12n+11){ background:#241D18; transform:rotate(-1.5deg); }
-  .client-card:nth-child(12n+11) span{ color:#E7AF4E; }
-  .client-card:nth-child(12n+12){ background:#8a3a1e; transform:rotate(1deg); }
-  .client-card:nth-child(12n+12) span{ color:#F6EEE1; } */
+  .client-tiles img{width:100%; min-height:0; flex:0 1 auto; max-height:100%; object-fit:contain;}
+  .client-tiles span{font-size:11px; line-height:1.25; font-weight:600; color:#181d62; text-align:center;}
+  /* Logos that already have their own margin or background fill the tile */
+  .client-tiles .wide{padding:5%;}
+  .client-tiles .full, .client-tiles .cover{padding:0;}
+  .client-tiles .full img, .client-tiles .cover img{height:100%;}
+  .client-tiles .cover img{object-fit:cover;}
 
   /* ---------- HIGHLIGHTS GRID ---------- */
   .grid-highlights{
