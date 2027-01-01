@@ -316,7 +316,7 @@
         <span class="eyebrow">kind words</span>
         <h2>What clients say</h2>
       </div>
-      <div class="bubble-grid">
+      <div class="bubble-grid" id="reviewGrid">
         <div class="bubble reveal">
           <p>"We had a fantastic experience working with her as our emcee at Comic Con Singapore. She was very helpful, handled changes spontaneously with ease, and her cheerful, bubbly character truly brought the booth to life."</p>
           <div class="bubble-tag"><div class="bubble-dot"></div><span>SG Comic Con team</span></div>
@@ -333,6 +333,11 @@
           <p>"Thank you so much Jaime for doing such a great job once again! Hope you had a good rest and see you next year🤍"</p>
           <div class="bubble-tag"><div class="bubble-dot"></div><span>Asia Cat Expo 3 years returning client</span></div>
         </div>
+      </div>
+      <div class="review-invite">
+        <p>Have I hosted your event? I'd love to hear how it went.</p>
+        <button type="button" class="btn btn-outline" id="openReview">Leave a review</button>
+        <p class="review-posted" id="reviewPosted" role="status"></p>
       </div>
     </div>
   </section>
@@ -392,6 +397,48 @@
   </section>
 </main>
 
+<dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewTitle">
+  <form class="enquiry" id="reviewForm">
+    <div class="review-head">
+      <h2 id="reviewTitle">Leave a review</h2>
+      <button type="button" class="review-close" data-close-review aria-label="Close">×</button>
+    </div>
+    <div>
+      <fieldset class="rating">
+        <legend>Your rating</legend>
+        <div class="rating-stars">
+          <input type="radio" name="rating" id="star5" value="5" required><label for="star5" title="5 stars"><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label>
+          <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars"><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label>
+          <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars"><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label>
+          <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars"><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label>
+          <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star"><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label>
+        </div>
+      </fieldset>
+      <div class="field-row two">
+        <div class="field">
+          <label for="rname">Your name</label>
+          <input type="text" id="rname" name="name" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="revent">Event or company (optional)</label>
+          <input type="text" id="revent" name="event" maxlength="120">
+        </div>
+      </div>
+      <div class="field">
+        <label for="rtext">Your review</label>
+        <textarea id="rtext" name="text" minlength="10" maxlength="1000" rows="5" placeholder="How did the event go?" required></textarea>
+      </div>
+      <div class="review-trap" aria-hidden="true">
+        <label for="rwebsite">Leave this empty</label>
+        <input type="text" id="rwebsite" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="review-status" id="reviewError" role="alert"></p>
+      <button type="submit" class="btn btn-primary submit-btn">Submit review</button>
+      <p class="form-note">Your name, event and review will be public. Reviews with swear words or inappropriate language can't be posted.</p>
+    </div>
+  </form>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
@@ -437,6 +484,83 @@
     const text = `Hi Jaime! My name is ${name}. I'm enquiring about emcee services for a ${type} on ${date}. ${msg}`;
     const url = 'https://wa.me/6591120943?text=' + encodeURIComponent(text);
     window.open(url, '_blank');
+  });
+
+  // Visitors' reviews go after the ones written into the page, newest first
+  const reviewGrid = document.getElementById('reviewGrid');
+  const lastWrittenReview = reviewGrid.lastElementChild;
+  function reviewBubble(r){
+    const add = (parent, tag, className, text) => {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text; // never innerHTML: this text comes from the public
+      parent.appendChild(node);
+      return node;
+    };
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    const stars = add(bubble, 'div', 'review-stars', '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating));
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', r.rating + ' out of 5 stars');
+    add(bubble, 'p', 'review-text', '"' + r.text + '"');
+    const tag = add(bubble, 'div', 'bubble-tag', '');
+    add(tag, 'div', 'bubble-dot', '');
+    add(tag, 'span', '', [r.name, r.event].filter(Boolean).join(', '));
+    return bubble;
+  }
+  fetch('/api/reviews').then(r => r.ok ? r.json() : { reviews: [] }).then(({ reviews }) => {
+    reviewGrid.append(...reviews.map(reviewBubble));
+  }).catch(() => {});
+
+  // Review form. Sharing the site link with #leave-review opens it straight away.
+  const reviewDialog = document.getElementById('reviewDialog');
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewError = document.getElementById('reviewError');
+  const reviewPosted = document.getElementById('reviewPosted');
+  function openReview(){
+    reviewPosted.textContent = '';
+    reviewError.textContent = '';
+    if (!reviewDialog.open) reviewDialog.showModal();
+  }
+  function openFromLink(){ if (location.hash === '#leave-review') openReview(); }
+  document.getElementById('openReview').addEventListener('click', openReview);
+  document.querySelectorAll('[data-close-review]').forEach(b => b.addEventListener('click', () => reviewDialog.close()));
+  reviewDialog.addEventListener('close', () => {
+    if (location.hash === '#leave-review') history.replaceState(null, '', '#reviews');
+  });
+  window.addEventListener('hashchange', openFromLink);
+  openFromLink();
+
+  reviewForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const button = reviewForm.querySelector('[type="submit"]');
+    reviewError.textContent = '';
+    button.disabled = true;
+    button.textContent = 'Posting…';
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(reviewForm)))
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again later.');
+      reviewForm.reset();
+      const bubble = reviewBubble(data.review);
+      bubble.classList.add('just-added');
+      bubble.tabIndex = -1;
+      lastWrittenReview.after(bubble);
+      reviewDialog.close();
+      bubble.focus({ preventScroll: true });
+      bubble.scrollIntoView({ block: 'center' });
+      reviewPosted.textContent = 'Thank you! Your review is now on the site.';
+    } catch (err) {
+      reviewError.textContent = err instanceof TypeError ? "Couldn't send. Check your connection and try again." : err.message;
+      reviewError.scrollIntoView({ block: 'center' });
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Submit review';
+    }
   });
 </script>
 

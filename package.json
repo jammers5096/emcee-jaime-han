@@ -1,0 +1,7 @@
+{
+  "name": "emcee-site",
+  "private": true,
+  "dependencies": {
+    "obscenity": "^0.4.6"
+  }
+}
